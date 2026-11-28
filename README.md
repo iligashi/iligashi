@@ -1,104 +1,147 @@
-<h1 align="center">Hi, I'm Ilaz Gashi 👋</h1>
+<h1 align="center">Ilaz Gashi</h1>
+
 <p align="center">
-  <b>Full-stack developer</b> · Founder at <a href="https://nexoraagency.llc/">Nexora Agency</a> · Prishtina, Kosovo
+  <b>Full-Stack Software Engineer</b> &nbsp;·&nbsp; Founder of <a href="https://nexoraagency.llc/">Nexora Agency</a> &nbsp;·&nbsp; Prishtina, Kosovo
 </p>
 
 <p align="center">
-  <a href="https://ilazgashi.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"></a>
-  <a href="https://linkedin.com/in/ilaz-gashi-a2b868259/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://nexoraagency.llc/"><img src="https://img.shields.io/badge/Nexora_Agency-1f2937?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Nexora Agency"></a>
+  <a href="https://ilazgashi.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-ilazgashi.vercel.app-111827?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"></a>
+  <a href="https://linkedin.com/in/ilaz-gashi-a2b868259/"><img src="https://img.shields.io/badge/LinkedIn-Ilaz_Gashi-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://nexoraagency.llc/"><img src="https://img.shields.io/badge/Nexora_Agency-nexoraagency.llc-1f2937?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Nexora Agency"></a>
 </p>
 
 ---
 
-I build full-stack web and mobile products end to end, from database design and APIs to polished, responsive interfaces. Through Nexora Agency I ship production websites and platforms for real businesses in Kosovo: rentals, restaurants, clinics, event venues, furniture stores and more.
+I design, build and operate production web platforms end to end: data model, API, security, interface, CI/CD and deployment. Through Nexora Agency I deliver software for real businesses in Kosovo, including e-commerce, rentals, hospitality, healthcare and event venues, and I own each system after launch.
 
-- 🔭 Currently building **Nexora Rent a Car**, a vehicle-rental platform with booking and admin tools
-- 🌱 Focused on clean architecture, TypeScript everywhere, and shipping things people actually use
-- 🤝 Open to freelance projects and full-stack roles
-- 🌍 Languages: Albanian, English
+**How I work**
 
-## 🛠️ Tech stack
+- **Correctness at the data layer.** Prices are recomputed on the server, stock and bookings change inside transactions, and overlapping reservations are rejected by the database, not just the UI.
+- **Security by default.** Postgres row-level security, role-based access, httpOnly sessions with rotating refresh tokens, CSRF protection and TOTP 2FA for staff.
+- **Tested and automated.** Unit, integration and end-to-end tests (Vitest, Jest, xUnit, Playwright, Testcontainers) run in GitHub Actions on every push.
+- **Change without downtime.** Legacy systems are migrated incrementally behind parity tests rather than rewritten in one release.
 
-**Frontend**
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white)
+**Currently:** migrating the Nexora Rent a Car backend from Express to ASP.NET Core, one route group at a time, with zero frontend changes. Open to senior full-stack roles and selected freelance work.
 
-**Backend**
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+## Delivery workflow
 
-**Data & infrastructure**
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-![Railway](https://img.shields.io/badge/Railway-0B0D0E?style=flat-square&logo=railway&logoColor=white)
+```mermaid
+flowchart LR
+    A[Discovery<br/>requirements and scope] --> B[Architecture<br/>data model, API contract, ADRs]
+    B --> C[Build<br/>typed frontend and backend]
+    C --> D[Verify<br/>unit, integration, E2E tests]
+    D --> E[CI pipeline<br/>lint, type-check, test, build]
+    E -->|pass| F[Deploy<br/>Vercel, Docker, Railway]
+    E -->|fail| C
+    F --> G[Operate<br/>monitoring, Dependabot, iteration]
+    G -->|feedback| A
+```
 
-**Mobile**
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Expo](https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white)
+## Technology
 
-## 🚀 Featured projects
+<p>
+  <img src="https://skillicons.dev/icons?i=ts,js,nextjs,react,tailwind&theme=dark" alt="Frontend" height="44"><br/>
+  <img src="https://skillicons.dev/icons?i=nodejs,express,cs,dotnet,laravel,php,python&theme=dark" alt="Backend" height="44"><br/>
+  <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,supabase,redis&theme=dark" alt="Data" height="44"><br/>
+  <img src="https://skillicons.dev/icons?i=docker,githubactions,vercel,jest,vitest&theme=dark" alt="Infrastructure and testing" height="44">
+</p>
 
-### 🖼️ oneposters · [Live site](https://oneposters.vercel.app) · [Code](https://github.com/iligashi/oneposters)
+| Area | Tools |
+|---|---|
+| Frontend | TypeScript, Next.js (App Router), React 19, Tailwind CSS, Framer Motion |
+| Backend | Node.js, Express, ASP.NET Core (.NET 10), Dapper, Laravel, Socket.IO |
+| Data | PostgreSQL / Supabase (RLS), MySQL, MongoDB, Redis |
+| Mobile | React Native, Expo |
+| Quality | Vitest, Jest, xUnit, Playwright, Testcontainers |
+| Delivery | GitHub Actions, Docker, Vercel, Railway, Render |
 
-<a href="https://oneposters.vercel.app"><img src="https://raw.githubusercontent.com/iligashi/oneposters/main/docs/screenshots/home.webp" alt="oneposters" width="100%"></a>
+## Featured work
 
-Online poster shop with a custom-print studio: customers upload their own artwork, style it, preview it in a room mockup and order it as a print. Prices are recomputed on the server and each order is saved in one database transaction. The staff admin covers products, orders with CSV export, a studio production queue, discounts and an audit log, protected by Postgres row-level security, staff roles and mandatory TOTP 2FA.
+### Nexora Rent a Car
 
-`Next.js 16` `React 19` `TypeScript` `Supabase` `Postgres RLS` `Vercel Blob` `Vitest` `GitHub Actions`
-
-### 🚗 Nexora Rent a Car · [Live demo](https://nexorarent.vercel.app) · [Code](https://github.com/iligashi/nexorarent)
+<p>
+  <a href="https://nexorarent.vercel.app"><img src="https://img.shields.io/badge/Live_demo-nexorarent.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white" alt="Live demo"></a>
+  <a href="https://github.com/iligashi/nexorarent"><img src="https://img.shields.io/badge/Source-nexorarent-181717?style=flat-square&logo=github&logoColor=white" alt="Source"></a>
+  <a href="https://github.com/iligashi/nexorarent-api"><img src="https://img.shields.io/badge/Source-nexorarent--api_(.NET)-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET API source"></a>
+</p>
 
 <a href="https://nexorarent.vercel.app"><img src="https://raw.githubusercontent.com/iligashi/nexorarent/main/docs/screenshots/homepage.png" alt="Nexora Rent a Car" width="100%"></a>
 
-Full-stack vehicle-rental platform: fleet browsing with filters, a reservation wizard for signed-in customers and guests, and an admin back office for vehicles, reservations, customers, pricing, maintenance and revenue. Reservations are checked for overlaps and serialized per car in MySQL, sessions use hashed rotating refresh tokens, and admin routes are role-based. Bilingual (English/Albanian), with unit, database-integration and Playwright tests running in CI.
+Vehicle-rental platform with fleet search, a reservation wizard for customers and guests, and an admin back office for vehicles, reservations, customers, pricing, maintenance and revenue. Reservations are checked for overlaps and serialized per vehicle in MySQL, sessions use hashed rotating refresh tokens, and admin routes are role-based. Bilingual (English and Albanian), with unit, database-integration and Playwright tests in CI.
 
-`Next.js` `TypeScript` `Express` `MySQL` `Redis` `Docker` `Playwright` `GitHub Actions`
+**Backend migration to .NET.** The Express API is being replaced by ASP.NET Core using the strangler-fig pattern. Both backends share the same MySQL database and JWT secret; Next.js rewrites decide which backend serves each route, so the frontend is unchanged. Parity tests send identical requests to both and require identical responses. Ported so far: public read endpoints, customer reservations, reviews and `GET /auth/me`.
 
-### ⚙️ Nexora Rent API (.NET) · [Code](https://github.com/iligashi/nexorarent-api)
+```mermaid
+flowchart LR
+    U[Browser] --> N[Next.js frontend<br/>route rewrites]
+    N -->|migrated routes| D[ASP.NET Core API<br/>.NET 10, Dapper]
+    N -->|remaining routes| X[Express API<br/>legacy]
+    D --> M[(MySQL<br/>shared schema)]
+    X --> M
+    P[Parity tests] -.->|same request| D
+    P -.->|same request| X
+```
 
-An incremental, zero-downtime migration of the Nexora Rent a Car backend from Express to ASP.NET Core, one route group at a time. Both backends share the same MySQL database and JWT secret, and Next.js rewrites decide which one serves each route, so the frontend does not change. Parity tests send the same requests to Express and .NET and require identical responses; integration tests run against MySQL in Docker via Testcontainers. **Partial migration:** public read endpoints, customer reservations, reviews and `GET /auth/me` are ported so far.
+`Next.js` `TypeScript` `Express` `ASP.NET Core` `Dapper` `MySQL` `Redis` `Docker` `Playwright` `xUnit` `Testcontainers` `GitHub Actions`
 
-`C#` `ASP.NET Core` `.NET 10` `Dapper` `MySQL` `xUnit` `Testcontainers` `Docker` `GitHub Actions`
+### oneposters
 
-### 🏠 RealEstate Marketplace · [Live demo](https://realestate-orpin-eight-16.vercel.app) · [Code](https://github.com/iligashi/realestate)
+<p>
+  <a href="https://oneposters.vercel.app"><img src="https://img.shields.io/badge/Live-oneposters.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white" alt="Live site"></a>
+  <a href="https://github.com/iligashi/oneposters"><img src="https://img.shields.io/badge/Source-oneposters-181717?style=flat-square&logo=github&logoColor=white" alt="Source"></a>
+</p>
+
+<a href="https://oneposters.vercel.app"><img src="https://raw.githubusercontent.com/iligashi/oneposters/main/docs/screenshots/home.webp" alt="oneposters" width="100%"></a>
+
+Poster shop with a custom-print studio: customers upload artwork, style it, preview it in a room mockup and order it as a print. Prices are recomputed on the server and each order is written in a single database transaction. The staff admin covers products, orders with CSV export, a studio production queue, discounts and an audit log, protected by Postgres row-level security, staff roles and mandatory TOTP 2FA.
+
+`Next.js 16` `React 19` `TypeScript` `Supabase` `Postgres RLS` `Vercel Blob` `Vitest` `GitHub Actions`
+
+### Flux Dekor
+
+<p>
+  <a href="https://flux-dekor.com"><img src="https://img.shields.io/badge/Production-flux--dekor.com-111827?style=flat-square&logo=googlechrome&logoColor=white" alt="Production site"></a>
+  <a href="https://github.com/iligashi/flux-dekor"><img src="https://img.shields.io/badge/Source-flux--dekor-181717?style=flat-square&logo=github&logoColor=white" alt="Source"></a>
+</p>
+
+Production e-commerce platform for a furniture and home-goods retailer in Kosovo. Storefront and checkout with server-side pricing and atomic stock updates, plus an admin back office with a revenue dashboard. Access control is enforced in the database through Supabase row-level security.
+
+`Next.js 16` `TypeScript` `Supabase` `Postgres RLS` `GitHub Actions`
+
+### RealEstate Marketplace
+
+<p>
+  <a href="https://realestate-orpin-eight-16.vercel.app"><img src="https://img.shields.io/badge/Live_demo-realestate-111827?style=flat-square&logo=vercel&logoColor=white" alt="Live demo"></a>
+  <a href="https://github.com/iligashi/realestate"><img src="https://img.shields.io/badge/Source-realestate-181717?style=flat-square&logo=github&logoColor=white" alt="Source"></a>
+</p>
 
 <a href="https://realestate-orpin-eight-16.vercel.app"><img src="https://raw.githubusercontent.com/iligashi/realestate/main/docs/screenshots/home.png" alt="RealEstate Marketplace" width="100%"></a>
 
-Full-stack property marketplace for buyers, sellers, renters, agents and admins: listings with search, real-time chat, viewing bookings, a wishlist, seller analytics and admin moderation. httpOnly-cookie sessions, CSRF protection, input sanitizing, participant-checked real-time rooms, and an automated Jest suite (API and Socket.IO) running in CI. Deployed on Vercel, Render and MongoDB Atlas.
+Property marketplace for buyers, sellers, renters, agents and admins: listing search, real-time chat, viewing bookings, wishlists, seller analytics and admin moderation. httpOnly-cookie sessions, CSRF protection, input sanitization and participant-checked real-time rooms, with a Jest suite covering the API and Socket.IO in CI. Deployed across Vercel, Render and MongoDB Atlas.
 
 `React` `Vite` `Tailwind` `Express` `MongoDB` `Socket.IO` `Jest` `Docker` `GitHub Actions`
 
-### More projects
+## Other projects
 
-| Project | What it is | Stack |
+| Project | Summary | Stack |
 |---|---|---|
-| [**Flux Dekor**](https://github.com/iligashi/flux-dekor) · [live](https://flux-dekor.com) | Production e-commerce platform for a furniture and home-goods retailer in Kosovo: storefront, checkout with server-side pricing and atomic stock, and an admin back office with revenue dashboard | Next.js 16 · TypeScript · Supabase · Postgres RLS |
-| [**DiasporaConnect**](https://github.com/iligashi/albanian-diaspora-app-ka) · [live](https://v0-new-project-o1tgmu4ozsm.vercel.app) | Three-sided marketplace for people abroad to pay bills, send gifts and book home services for family in Kosovo, with shared family wallets, recurring plans and photo proof | Next.js 15 · React 19 · TypeScript · MongoDB |
-| [**Programuesi i Veturave**](https://github.com/iligashi/programuesi-i-veturave) · [live](https://programuesiiveturave.netlify.app) | Bilingual site for a car-coding business, with type-checked translations, URL-based filters, SEO structured data and accessibility linting | React · TypeScript · Vite · Tailwind |
-| [**Services Marketplace**](https://github.com/iligashi/Services-Marketplace) | Local services marketplace with job bidding, Stripe escrow (manual capture, retry-safe release), an admin dashboard and a mobile app | Express · MySQL · Redis · Stripe · React Native/Expo |
-| [**EduCore LMS & DMS**](https://github.com/iligashi/EduCore) | Learning and document management system with live updates and analytics | React · TypeScript · Express · MySQL · MongoDB |
+| [DiasporaConnect](https://github.com/iligashi/albanian-diaspora-app-ka) · [live](https://v0-new-project-o1tgmu4ozsm.vercel.app) | Three-sided marketplace for people abroad to pay bills, send gifts and book home services for family in Kosovo, with shared family wallets, recurring plans and photo proof | Next.js 15, React 19, TypeScript, MongoDB |
+| [Services Marketplace](https://github.com/iligashi/Services-Marketplace) | Local services marketplace with job bidding, Stripe escrow (manual capture, retry-safe release), an admin dashboard and a mobile app | Express, MySQL, Redis, Stripe, React Native / Expo |
+| [Task Manager](https://github.com/iligashi/Task-Manager) | Collaborative task manager with teams, Kanban boards, comments, attachments and role-based permissions | Next.js 16, MongoDB, Vercel Blob |
+| [Programuesi i Veturave](https://github.com/iligashi/programuesi-i-veturave) · [live](https://programuesiiveturave.netlify.app) | Bilingual site for a car-coding business with type-checked translations, URL-based filters, SEO structured data and accessibility linting | React, TypeScript, Vite, Tailwind |
+| [EduCore](https://github.com/iligashi/EduCore) | Learning and document management system with live updates and analytics | React, TypeScript, Express, MySQL, MongoDB |
 
-### 🏢 Client websites (Nexora Agency)
-- [**Nobel Venues**](https://github.com/iligashi/Nobel) · [hotelnobel-ks.com](https://hotelnobel-ks.com/): bilingual luxury event-venue site (React, Tailwind, Framer Motion)
-- [**74 Lounge Bar**](https://github.com/iligashi/74-lounge-bar): restaurant website and management API (Next.js, Express, MySQL)
-- [**Poli Klinika Drenas**](https://github.com/iligashi/Poliklinika): clinic website with services, doctor profiles and appointment requests (React, Tailwind)
+## Client delivery · Nexora Agency
+
+| Client | Delivered | Stack |
+|---|---|---|
+| [Nobel Venues](https://github.com/iligashi/Nobel) · [hotelnobel-ks.com](https://hotelnobel-ks.com/) | Bilingual website for a luxury event venue | React, Tailwind, Framer Motion |
+| [Edi Kuliqi](https://github.com/iligashi/edi-kuliqi-portfolio) · [live](https://edikuliqi.vercel.app) | Animated portfolio for a graphic designer | Next.js 15, TypeScript, Motion |
+| [74 Lounge Bar](https://github.com/iligashi/74-lounge-bar) | Restaurant website and menu-management API | Next.js, Express, MySQL |
+| [Poli Klinika Drenas](https://github.com/iligashi/Poliklinika) | Clinic website with services, doctor profiles and appointment requests | React, Tailwind |
 
 ---
 
-<p align="center">💬 Have a project in mind? <a href="https://linkedin.com/in/ilaz-gashi-a2b868259/">Message me on LinkedIn</a> or visit <a href="https://nexoraagency.llc/">nexoraagency.llc</a>.</p>
+<p align="center">
+  Have a project or a role in mind? Reach me on <a href="https://linkedin.com/in/ilaz-gashi-a2b868259/">LinkedIn</a> or through <a href="https://nexoraagency.llc/">nexoraagency.llc</a>.
+</p>
