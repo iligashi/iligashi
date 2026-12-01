@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://ilazgashi.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-ilazgashi.vercel.app-111827?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"></a>
   <a href="https://linkedin.com/in/ilaz-gashi-a2b868259/"><img src="https://img.shields.io/badge/LinkedIn-Ilaz_Gashi-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://nexoraagency.llc/"><img src="https://img.shields.io/badge/Nexora_Agency-nexoraagency.llc-1f2937?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Nexora Agency"></a>
+ 
 </p>
 
 ---
