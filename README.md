@@ -21,7 +21,7 @@ I design, build and operate production web platforms end to end: data model, API
 - **Tested and automated.** Unit, integration and end-to-end tests (Vitest, Jest, xUnit, Playwright, Testcontainers) run in GitHub Actions on every push.
 - **Change without downtime.** Legacy systems are migrated incrementally behind parity tests rather than rewritten in one release.
 
-**Currently:** migrating the Nexora Rent a Car backend from Express to ASP.NET Core, one route group at a time, with zero frontend changes. Open to senior full-stack roles and selected freelance work.
+**Currently:** building MultiRent, a multi-company car rental platform on Next.js and ASP.NET Core (.NET 10), after moving its backend from Express to .NET with no downtime. Open to senior full-stack roles and selected freelance work.
 
 ## Delivery workflow
 
@@ -57,32 +57,39 @@ flowchart LR
 
 ## Featured work
 
-### Nexora Rent a Car
+### MultiRent
 
 <p>
-  <a href="https://nexorarent.vercel.app"><img src="https://img.shields.io/badge/Live_demo-nexorarent.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white" alt="Live demo"></a>
-  <a href="https://github.com/iligashi/nexorarent"><img src="https://img.shields.io/badge/Source-nexorarent-181717?style=flat-square&logo=github&logoColor=white" alt="Source"></a>
-  <a href="https://github.com/iligashi/nexorarent-api"><img src="https://img.shields.io/badge/Source-nexorarent--api_(.NET)-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET API source"></a>
+  <a href="https://github.com/iligashi/multirent/releases/download/walkthrough-video/MultiRent-highlights-1080p.mp4"><img src="https://img.shields.io/badge/Watch-3--minute_highlights-2563EB?style=flat-square&logo=youtube&logoColor=white" alt="Watch the 3-minute highlights"></a>
+  <a href="https://github.com/iligashi/multirent/releases/download/walkthrough-video/MultiRent-walkthrough-4K.mp4"><img src="https://img.shields.io/badge/Full_walkthrough-15_min_4K-111827?style=flat-square&logo=youtube&logoColor=white" alt="Full 15-minute walkthrough in 4K"></a>
+  <a href="https://github.com/iligashi/multirent"><img src="https://img.shields.io/badge/Source-multirent_(Next.js)-181717?style=flat-square&logo=github&logoColor=white" alt="Web app source"></a>
+  <a href="https://github.com/iligashi/multirent-api"><img src="https://img.shields.io/badge/Source-multirent--api_(.NET)-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET API source"></a>
 </p>
 
-<a href="https://nexorarent.vercel.app"><img src="https://raw.githubusercontent.com/iligashi/nexorarent/main/docs/screenshots/homepage.png" alt="Nexora Rent a Car" width="100%"></a>
+<a href="https://github.com/iligashi/multirent/releases/download/walkthrough-video/MultiRent-highlights-1080p.mp4"><img src="./assets/multirent-highlights.jpg" alt="Watch the MultiRent 3-minute highlights" width="100%"></a>
 
-Vehicle-rental platform with fleet search, a reservation wizard for customers and guests, and an admin back office for vehicles, reservations, customers, pricing, maintenance and revenue. Reservations are checked for overlaps and serialized per vehicle in MySQL, sessions use hashed rotating refresh tokens, and admin routes are role-based. Bilingual (English and Albanian), with unit, database-integration and Playwright tests in CI.
+Multi-company car rental platform (SaaS). Every rental company gets its own branded website where customers book, and a back office where 14 staff roles run bookings, the fleet, drivers' documents, pricing, money and the team. The platform team creates companies, bills them by subscription and gives support through audited, time-limited sessions.
 
-**Backend migration to .NET.** The Express API is being replaced by ASP.NET Core using the strangler-fig pattern. Both backends share the same MySQL database and JWT secret; Next.js rewrites decide which backend serves each route, so the frontend is unchanged. Parity tests send identical requests to both and require identical responses. Ported so far: public read endpoints, customer reservations, reviews and `GET /auth/me`.
+- **Company data kept apart** in one shared MySQL schema, with the company resolved on the server, never taken from the client.
+- **No double bookings:** a per-car lock and overlap check in one transaction, retry-safe booking requests, expiring holds and turnaround time.
+- **Permissions on every route**, branch-scoped teams, staff two-factor sign-in, and a fresh sign-in for sensitive actions.
+- **Private driver documents:** scans re-encoded, stored in a private bucket, audited on every read and deleted 90 days after the rental.
+- **Express to .NET with no downtime:** the API was moved route by route behind parity tests that compared both backends' responses, then Express was retired.
+- **Over 20 architecture decision records**, unit and Testcontainers integration tests, and Playwright browser tests in CI.
 
 ```mermaid
 flowchart LR
-    U[Browser] --> N[Next.js frontend<br/>route rewrites]
-    N -->|migrated routes| D[ASP.NET Core API<br/>.NET 10, Dapper]
-    N -->|remaining routes| X[Express API<br/>legacy]
-    D --> M[(MySQL<br/>shared schema)]
-    X --> M
-    P[Parity tests] -.->|same request| D
-    P -.->|same request| X
+    C[Customers] --> S[Company websites<br/>Next.js 16]
+    T[Company staff<br/>14 roles] --> A[Back office<br/>Next.js 16]
+    P[Platform team] --> PA[Platform admin<br/>2FA, audit log]
+    S --> API[ASP.NET Core API<br/>.NET 10, Dapper]
+    A --> API
+    PA --> API
+    API --> M[(MySQL<br/>shared schema)]
+    API --> B[(S3 storage<br/>public images, private scans)]
 ```
 
-`Next.js` `TypeScript` `Express` `ASP.NET Core` `Dapper` `MySQL` `Redis` `Docker` `Playwright` `xUnit` `Testcontainers` `GitHub Actions`
+`Next.js 16` `React 19` `TypeScript` `ASP.NET Core` `.NET 10` `Dapper` `MySQL` `Docker` `Playwright` `xUnit` `Testcontainers` `GitHub Actions`
 
 ### oneposters
 
