@@ -21,7 +21,7 @@ I design, build and operate production web platforms end to end: data model, API
 - **Tested and automated.** Unit, integration and end-to-end tests (Vitest, Jest, xUnit, Playwright, Testcontainers) run in GitHub Actions on every push.
 - **Change without downtime.** Legacy systems are migrated incrementally behind parity tests rather than rewritten in one release.
 
-**Currently:** building MultiRent, a multi-company car rental platform on Next.js and ASP.NET Core (.NET 10), after moving its backend from Express to .NET with no downtime. Open to senior full-stack roles and selected freelance work.
+**Currently:** building MultiRent, a multi-company car rental platform on Next.js and ASP.NET Core (.NET 10), after moving its backend from Express to .NET with no downtime. Open to mid-level full-stack roles and selected freelance work.
 
 ## Delivery workflow
 
