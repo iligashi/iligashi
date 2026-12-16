@@ -91,6 +91,60 @@ flowchart LR
 
 `Next.js 16` `React 19` `TypeScript` `ASP.NET Core` `.NET 10` `Dapper` `MySQL` `Docker` `Playwright` `xUnit` `Testcontainers` `GitHub Actions`
 
+### DiasporaConnect
+
+<p>
+  <a href="https://disaspora-connect.vercel.app"><img src="https://img.shields.io/badge/Live_pilot-disaspora--connect.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white" alt="Live pilot"></a>
+  <a href="https://github.com/iligashi/albanian-diaspora-app-ka"><img src="https://img.shields.io/badge/Source-albanian--diaspora--app--ka-181717?style=flat-square&logo=github&logoColor=white" alt="Source"></a>
+  <a href="https://github.com/iligashi/albanian-diaspora-app-ka/actions/workflows/ci.yml"><img src="https://github.com/iligashi/albanian-diaspora-app-ka/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+</p>
+
+<a href="https://disaspora-connect.vercel.app"><img src="./assets/diasporaconnect-home.png" alt="DiasporaConnect" width="100%"></a>
+
+<table>
+  <tr>
+    <td width="33%"><img src="./assets/diasporaconnect-family.png" alt="Family dashboard"><br/><sub><b>Family dashboard:</b> orders, occasions and spend</sub></td>
+    <td width="33%"><img src="./assets/diasporaconnect-order.png" alt="Gift order"><br/><sub><b>Gift order:</b> live progress and the full timeline</sub></td>
+    <td width="33%"><img src="./assets/diasporaconnect-metrics.png" alt="Operations metrics"><br/><sub><b>Operations:</b> business metrics by Kosovo day</sub></td>
+  </tr>
+</table>
+
+Three-sided marketplace for the Kosovo diaspora. Families abroad send gifts from local shops (the live pilot), pay household bills and book home services for relatives back home, share the cost in a family wallet and get photo proof of every order. Shops run their orders from a vendor workspace; operations has a back office with metrics, refunds and an audit log. Built to the standard of a system that moves other people's money.
+
+**What's built**
+
+- **Orders as state machines.** One definition of who may move an order where, and whether that refunds; the UI draws its buttons from it. Every (from, to, actor) combination is tested, and each change is an atomic compare-and-set, so two people acting at once can't both win and a refund can't happen twice.
+- **Payments that survive crashes.** Every charge is recorded with its own idempotency key before the provider is called, then written to a ledger; checkout is idempotent end to end. Signed provider webhooks land in an inbox, are processed once under a lease, retried with backoff and dead-lettered to support.
+- **Money that always adds up.** Integer minor units through a currency-checked `Money` type, prices recomputed on the server, the fee rule snapshotted on each order, and family wallets on a numbered, append-only ledger that can't be overdrawn by siblings paying at the same moment. A scheduled job reconciles every balance.
+- **Admin security.** Revocable server-side sessions, mandatory TOTP two-step sign-in with a fresh code for every change, and a hash-chained, append-only audit log written *before* each change runs and checked by the scheduled job.
+- **Operable from day one.** Structured, scrubbed JSON logs with a reference people can quote to support, health checks for the site and the scheduled job, missed-deadline alerts, a post-deploy smoke check, backup and restore tooling, and a business metrics dashboard.
+- **About 330 integration tests** against a real MongoDB, covering concurrent writers, interrupted payments, overlapping job runs and a permission matrix of every action against every role, in GitHub Actions. New tests are checked by deliberately breaking the code they guard.
+
+**Engineering decisions**
+
+| Decision | Why |
+|---|---|
+| **Modular monolith**, not microservices | One team and pilot volumes. Domain logic stays pure (`lib/domain`), services own their data, and modules talk through a **transactional outbox**, so a module can be split out later without rewriting it. |
+| **Transactional outbox** instead of a message broker | Each event is written in the same database update as the change it describes, so neither can exist without the other; a leased worker delivers it at least once to idempotent consumers. |
+| **Provider-neutral payments**, chosen after a feasibility study | Stripe can't pay Kosovo merchants, so the design is an adapter plus signed webhooks, with local gateways shortlisted. The test provider is refused in production with no override. |
+| **Gift-only pilot behind feature flags** | Bills, bookings, plans and wallets are built and tested but switched off until gift delivery proves out: one slice to operate, not five. |
+| **Leases and compare-and-set** over locks | Serverless instances come and go: work is claimed under a renewable lease, and a worker that stops part way has its try counted and retried instead of holding anything forever. |
+| **Snapshots on every order** | The recipient, items, prices, shop name and fee rule are frozen when the order is placed, so editing a product or renaming a shop never rewrites history. |
+
+```mermaid
+flowchart LR
+    F[Families abroad] --> W[Next.js 15<br/>server actions, zod]
+    S[Local shops] --> W
+    O[Operations<br/>2FA, step-up, audit log] --> W
+    W --> D[Domain<br/>state machines, pricing, Money]
+    W --> Q[Outbox + scheduled job<br/>retries, reconciliation]
+    PP[Payment provider] -->|signed webhooks| W
+    D --> M[(MongoDB<br/>ledgers, GridFS)]
+    Q --> M
+```
+
+`Next.js 15` `React 19` `TypeScript` `MongoDB` `Mongoose` `zod` `node:test` `GitHub Actions` `Vercel`
+
 ### oneposters
 
 <p>
@@ -132,7 +186,6 @@ Property marketplace for buyers, sellers, renters, agents and admins: listing se
 
 | Project | Summary | Stack |
 |---|---|---|
-| [DiasporaConnect](https://github.com/iligashi/albanian-diaspora-app-ka) · [live](https://v0-new-project-o1tgmu4ozsm.vercel.app) | Three-sided marketplace for people abroad to pay bills, send gifts and book home services for family in Kosovo, with shared family wallets, recurring plans and photo proof | Next.js 15, React 19, TypeScript, MongoDB |
 | [Services Marketplace](https://github.com/iligashi/Services-Marketplace) | Local services marketplace with job bidding, Stripe escrow (manual capture, retry-safe release), an admin dashboard and a mobile app | Express, MySQL, Redis, Stripe, React Native / Expo |
 | [Task Manager](https://github.com/iligashi/Task-Manager) | Collaborative task manager with teams, Kanban boards, comments, attachments and role-based permissions | Next.js 16, MongoDB, Vercel Blob |
 | [Programuesi i Veturave](https://github.com/iligashi/programuesi-i-veturave) · [live](https://programuesiiveturave.netlify.app) | Bilingual site for a car-coding business with type-checked translations, URL-based filters, SEO structured data and accessibility linting | React, TypeScript, Vite, Tailwind |
